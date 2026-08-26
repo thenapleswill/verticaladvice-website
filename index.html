@@ -4,373 +4,111 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Vertical Advice — Get money you can actually stand on</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
 <style>
-  :root{
-    --ink: #14181D;
-    --ink-2: #1D2329;
-    --chalk: #F3F1EA;
-    --chalk-dim: #B9BEC4;
-    --brass: #C89B4A;
-    --brass-bright: #E0B565;
-    --slate: #4A6B7A;
-    --slate-light: #7C97A3;
-    --line: rgba(243,241,234,0.12);
-    --success: #7C9A76;
-
-    --font-display: 'Fraunces', serif;
-    --font-body: 'Inter', -apple-system, sans-serif;
-    --font-mono: 'IBM Plex Mono', monospace;
-
-    --radius: 3px;
-    --max-w: 1180px;
-  }
-
-  *{ margin:0; padding:0; box-sizing:border-box; }
-  html{ scroll-behavior:smooth; }
-  body{
-    background: var(--ink);
-    color: var(--chalk);
-    font-family: var(--font-body);
-    line-height: 1.5;
-    -webkit-font-smoothing: antialiased;
-  }
-  a{ color: inherit; text-decoration:none; }
-  img,svg{ display:block; max-width:100%; }
-  .wrap{ max-width: var(--max-w); margin: 0 auto; padding: 0 32px; }
-  @media (max-width: 640px){ .wrap{ padding: 0 20px; } }
-
-  :focus-visible{ outline: 2px solid var(--brass-bright); outline-offset: 3px; }
-  @media (prefers-reduced-motion: reduce){
-    *{ animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
-  }
-
-  /* ---------- NAV ---------- */
-  header{
-    position: sticky; top:0; z-index: 50;
-    background: rgba(20,24,29,0.88);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--line);
-  }
-  nav{
-    display:flex; align-items:center; justify-content:space-between;
-    padding: 20px 32px;
-    max-width: var(--max-w); margin:0 auto;
-  }
-  .logo{
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 1.15rem;
-    letter-spacing: 0.02em;
-    display:flex; align-items:center; gap:10px;
-  }
-  .logo .mark{ color: var(--brass); font-size: 1.3rem; line-height:1; }
-  .nav-links{ display:flex; gap: 36px; font-size: 0.92rem; color: var(--chalk-dim); }
-  .nav-links a{ transition: color 0.15s; }
-  .nav-links a:hover{ color: var(--chalk); }
-  .nav-cta{
-    padding: 9px 18px;
-    border: 1px solid var(--brass);
-    color: var(--brass-bright);
-    font-size: 0.88rem;
-    border-radius: var(--radius);
-    transition: background 0.15s, color 0.15s;
-    white-space: nowrap;
-  }
-  .nav-cta:hover{ background: var(--brass); color: var(--ink); }
-  .nav-toggle{ display:none; }
-  @media (max-width: 860px){
-    .nav-links{ display:none; }
-    .nav-toggle{ display:block; font-size: 1.4rem; background:none; border:none; color: var(--chalk); cursor:pointer; }
-  }
-
   /* ---------- HERO ---------- */
-  .hero{
-    position: relative;
-    overflow: hidden;
-    padding: 110px 0 90px;
-    border-bottom: 1px solid var(--line);
-  }
-  .contour-bg{
-    position: absolute; inset: 0;
-    opacity: 0.55;
-    pointer-events: none;
-  }
+  .hero{ position: relative; overflow: hidden; padding: 110px 0 90px; border-bottom: 1px solid var(--line); }
+  .contour-bg{ position: absolute; inset: 0; opacity: 0.6; pointer-events: none; }
   .hero-inner{ position: relative; z-index: 2; max-width: 720px; }
-  .eyebrow{
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--brass-bright);
-    display:flex; align-items:center; gap: 10px;
-    margin-bottom: 22px;
-  }
-  .eyebrow::before{
-    content:''; width: 28px; height:1px; background: var(--brass-bright);
-  }
-  h1{
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: clamp(2.4rem, 5vw, 3.6rem);
-    line-height: 1.08;
-    letter-spacing: -0.01em;
-    margin-bottom: 24px;
-  }
-  h1 em{
-    font-style: italic;
-    color: var(--brass-bright);
-  }
-  .hero-sub{
-    font-size: 1.1rem;
-    color: var(--chalk-dim);
-    max-width: 560px;
-    margin-bottom: 40px;
-  }
+  h1{ font-size: clamp(2.4rem, 5vw, 3.6rem); line-height: 1.08; margin-bottom: 24px; }
+  h1 em{ font-style: italic; color: var(--brass-bright); }
+  .hero-sub{ font-size: 1.1rem; color: var(--chalk-dim); max-width: 560px; margin-bottom: 40px; }
   .hero-actions{ display:flex; gap: 16px; flex-wrap: wrap; margin-bottom: 56px; }
-  .btn-primary{
-    background: var(--brass);
-    color: var(--ink);
-    font-weight: 600;
-    font-size: 0.95rem;
-    padding: 15px 26px;
-    border-radius: var(--radius);
-    transition: background 0.15s, transform 0.15s;
-  }
-  .btn-primary:hover{ background: var(--brass-bright); transform: translateY(-1px); }
-  .btn-ghost{
-    border: 1px solid var(--line);
-    color: var(--chalk);
-    font-size: 0.95rem;
-    padding: 15px 26px;
-    border-radius: var(--radius);
-    transition: border-color 0.15s, background 0.15s;
-  }
-  .btn-ghost:hover{ border-color: var(--chalk-dim); background: rgba(255,255,255,0.03); }
-
-  .hero-stats{
-    display:flex; gap: 44px; flex-wrap: wrap;
-    padding-top: 32px;
-    border-top: 1px solid var(--line);
-  }
-  .stat .num{
-    font-family: var(--font-mono);
-    font-size: 1.5rem;
-    color: var(--brass-bright);
-  }
-  .stat .label{
-    font-size: 0.8rem;
-    color: var(--chalk-dim);
-    margin-top: 4px;
-  }
-
-  /* ---------- SECTION SHARED ---------- */
-  section{ padding: 88px 0; border-bottom: 1px solid var(--line); }
-  .section-head{ max-width: 620px; margin-bottom: 56px; }
-  .section-label{
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--slate-light);
-    margin-bottom: 16px;
-  }
-  h2{
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: clamp(1.7rem, 3vw, 2.3rem);
-    line-height: 1.2;
-    margin-bottom: 14px;
-  }
-  .section-desc{ color: var(--chalk-dim); font-size: 1.02rem; }
+  .hero-stats{ display:flex; gap: 44px; flex-wrap: wrap; padding-top: 32px; border-top: 1px solid var(--line); }
+  .stat .num{ font-family: var(--font-mono); font-size: 1.5rem; color: var(--brass-bright); }
+  .stat .label{ font-size: 0.8rem; color: var(--chalk-dim); margin-top: 4px; }
 
   /* ---------- STARTING POINT CARDS ---------- */
-  .start-grid{
-    display:grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1px;
-    background: var(--line);
-    border: 1px solid var(--line);
-  }
+  .start-grid{ display:grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
   @media (max-width: 900px){ .start-grid{ grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 560px){ .start-grid{ grid-template-columns: 1fr; } }
   .start-card{
-    background: var(--ink);
-    padding: 34px 26px;
-    transition: background 0.2s;
-    cursor: pointer;
+    background: var(--ink); padding: 34px 26px; cursor: pointer; display:block;
+    border-top: 2px solid transparent;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
   }
-  .start-card:hover{ background: var(--ink-2); }
+  .start-card:hover{ background: var(--ink-2); border-top-color: var(--tier-accent); transform: translateY(-3px); }
   .start-card .elev{
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    color: var(--brass);
-    margin-bottom: 18px;
+    font-family: var(--font-mono); font-size: 0.75rem; color: var(--tier-accent);
+    margin-bottom: 14px; display:flex; align-items:center; gap:8px;
   }
-  .start-card h3{
-    font-family: var(--font-display);
-    font-size: 1.2rem;
-    font-weight: 600;
-    margin-bottom: 10px;
-  }
+  .start-card .elev svg{ flex-shrink:0; }
+  .start-card h3{ font-size: 1.2rem; margin-bottom: 10px; }
   .start-card p{ font-size: 0.9rem; color: var(--chalk-dim); margin-bottom: 18px; }
-  .start-card .go{
-    font-size: 0.85rem; color: var(--brass-bright);
-    display:flex; align-items:center; gap: 6px;
-  }
+  .start-card .go{ font-size: 0.85rem; color: var(--tier-accent); display:flex; align-items:center; gap: 6px; transition: gap 0.15s; }
+  .start-card:hover .go{ gap: 10px; }
 
   /* ---------- TOOLS ---------- */
-  .tools-grid{
-    display:grid;
-    grid-template-columns: 1.1fr 0.9fr;
-    gap: 56px;
-    align-items: center;
-  }
+  .tools-grid{ display:grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: center; }
   @media (max-width: 860px){ .tools-grid{ grid-template-columns: 1fr; gap: 40px; } }
   .tool-list{ display:flex; flex-direction:column; gap: 4px; }
   .tool-item{
-    display:flex; align-items:center; justify-content:space-between;
-    padding: 20px 4px;
-    border-bottom: 1px solid var(--line);
-    transition: padding-left 0.15s;
+    display:flex; align-items:center; justify-content:space-between; padding: 20px 4px;
+    border-bottom: 1px solid var(--line); border-left: 2px solid transparent;
+    transition: padding-left 0.15s, border-color 0.15s, background 0.15s;
   }
-  .tool-item:hover{ padding-left: 10px; }
+  .tool-item:hover{ padding-left: 14px; border-left-color: var(--brass); background: rgba(217,169,78,0.04); }
   .tool-item:last-child{ border-bottom:none; }
   .tool-name{ font-weight: 600; font-size: 1.02rem; }
   .tool-desc{ font-size: 0.85rem; color: var(--chalk-dim); margin-top: 4px; }
-  .tool-arrow{ color: var(--brass-bright); font-family: var(--font-mono); }
+  .tool-arrow{ color: var(--brass-bright); font-family: var(--font-mono); transition: transform 0.15s; }
+  .tool-item:hover .tool-arrow{ transform: translateX(4px); }
 
-  .mock-card{
-    background: var(--ink-2);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    padding: 28px;
-  }
-  .mock-head{
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    color: var(--chalk-dim);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    margin-bottom: 20px;
-    display:flex; justify-content:space-between;
-  }
+  .mock-card{ background: var(--ink-2); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 28px; transition: border-color 0.2s; }
+  .mock-card:hover{ border-color: rgba(217,169,78,0.35); }
+  .mock-head{ font-family: var(--font-mono); font-size: 0.75rem; color: var(--chalk-dim); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 20px; display:flex; justify-content:space-between; }
   .mock-row{ display:flex; justify-content:space-between; align-items:baseline; padding: 12px 0; border-bottom: 1px dashed var(--line); }
   .mock-row:last-of-type{ border-bottom: none; }
   .mock-row .k{ font-size: 0.88rem; color: var(--chalk-dim); }
   .mock-row .v{ font-family: var(--font-mono); font-size: 0.95rem; }
   .mock-bar{ height: 8px; background: rgba(255,255,255,0.06); border-radius: 4px; margin: 22px 0; overflow:hidden; }
-  .mock-bar-fill{ height:100%; width: 63%; background: linear-gradient(90deg, var(--slate), var(--brass)); }
+  .mock-bar-fill{ height:100%; width: 63%; background: linear-gradient(90deg, var(--tier-trench), var(--brass)); }
   .mock-foot{ font-size: 0.78rem; color: var(--slate-light); margin-top: 10px; font-family: var(--font-mono); }
 
   /* ---------- PATH / STAGES ---------- */
   .path{ position: relative; }
-  .path-line{
-    position: absolute;
-    left: 19px; top: 8px; bottom: 8px;
-    width: 1px;
-    background: var(--line);
-  }
+  .path-line{ position: absolute; left: 19px; top: 8px; bottom: 8px; width: 1px; background: linear-gradient(180deg, var(--tier-trench), var(--tier-sea), var(--tier-ridge), var(--tier-summit)); opacity:0.4; }
   @media (max-width: 700px){ .path-line{ left: 13px; } }
-  .stage{
-    position: relative;
-    padding-left: 62px;
-    padding-bottom: 48px;
-  }
+  .stage{ position: relative; padding-left: 62px; padding-bottom: 48px; display:block; border-radius: var(--radius); transition: transform 0.15s; }
   @media (max-width: 700px){ .stage{ padding-left: 42px; } }
   .stage:last-child{ padding-bottom: 0; }
+  .stage:hover{ transform: translateX(6px); }
   .stage-dot{
-    position: absolute; left: 10px; top: 4px;
-    width: 20px; height: 20px;
-    border-radius: 50%;
-    background: var(--ink);
-    border: 1px solid var(--brass);
-    display:flex; align-items:center; justify-content:center;
+    position: absolute; left: 10px; top: 4px; width: 20px; height: 20px; border-radius: 50%;
+    background: var(--ink); border: 1px solid var(--tier-accent); display:flex; align-items:center; justify-content:center;
+    transition: box-shadow 0.15s;
   }
+  .stage:hover .stage-dot{ box-shadow: 0 0 0 4px color-mix(in srgb, var(--tier-accent) 20%, transparent); }
   @media (max-width: 700px){ .stage-dot{ left: 4px; width:18px; height:18px; } }
-  .stage-dot::after{ content:''; width:6px; height:6px; border-radius:50%; background: var(--brass-bright); }
-  .stage-tag{
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--brass);
-    margin-bottom: 8px;
-  }
-  .stage h3{
-    font-family: var(--font-display);
-    font-size: 1.35rem;
-    font-weight: 600;
-    margin-bottom: 8px;
-  }
+  .stage-dot::after{ content:''; width:6px; height:6px; border-radius:50%; background: var(--tier-accent); }
+  .stage-tag{ font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--tier-accent); margin-bottom: 8px; display:flex; align-items:center; gap:8px; }
+  .stage h3{ font-size: 1.35rem; margin-bottom: 8px; transition: color 0.15s; }
+  .stage:hover h3{ color: var(--tier-accent); }
   .stage p{ color: var(--chalk-dim); max-width: 560px; font-size: 0.98rem; }
 
   /* ---------- MANIFESTO ---------- */
-  .manifesto{
-    background: var(--ink-2);
-    border-bottom: 1px solid var(--line);
-  }
-  .manifesto-grid{
-    display:grid; grid-template-columns: 0.9fr 1.1fr; gap: 60px; align-items: start;
-  }
+  .manifesto{ background: var(--ink-2); border-bottom: 1px solid var(--line); }
+  .manifesto-grid{ display:grid; grid-template-columns: 0.9fr 1.1fr; gap: 60px; align-items: start; }
   @media (max-width: 860px){ .manifesto-grid{ grid-template-columns: 1fr; gap: 32px; } }
-  .manifesto blockquote{
-    font-family: var(--font-display);
-    font-style: italic;
-    font-weight: 500;
-    font-size: clamp(1.4rem, 2.6vw, 1.9rem);
-    line-height: 1.35;
-    color: var(--chalk);
-  }
+  .manifesto blockquote{ font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: clamp(1.4rem, 2.6vw, 1.9rem); line-height: 1.35; color: var(--chalk); }
   .manifesto-points{ display:flex; flex-direction:column; gap: 26px; }
   .m-point .m-num{ font-family: var(--font-mono); color: var(--slate-light); font-size: 0.82rem; margin-bottom: 6px; }
   .m-point h4{ font-family: var(--font-body); font-weight: 600; font-size: 1rem; margin-bottom: 6px; }
   .m-point p{ color: var(--chalk-dim); font-size: 0.92rem; }
 
   /* ---------- NEWSLETTER / CTA ---------- */
-  .cta-band{
-    text-align:center;
-    padding: 90px 0;
-  }
+  .cta-band{ text-align:center; padding: 90px 0; }
   .cta-band h2{ margin: 0 auto 16px; }
   .cta-band .section-desc{ margin: 0 auto 36px; }
-  .signup{
-    display:flex; gap: 10px; max-width: 440px; margin: 0 auto;
-    flex-wrap: wrap; justify-content:center;
-  }
+  .signup{ display:flex; gap: 10px; max-width: 440px; margin: 0 auto; flex-wrap: wrap; justify-content:center; }
   .signup input{
-    flex:1; min-width: 220px;
-    background: var(--ink-2);
-    border: 1px solid var(--line);
-    color: var(--chalk);
-    padding: 14px 16px;
-    border-radius: var(--radius);
-    font-family: var(--font-body);
-    font-size: 0.95rem;
+    flex:1; min-width: 220px; background: var(--ink-2); border: 1px solid var(--line); color: var(--chalk);
+    padding: 14px 16px; border-radius: var(--radius); font-family: var(--font-body); font-size: 0.95rem;
+    transition: border-color 0.15s;
   }
+  .signup input:focus{ border-color: var(--brass); outline:none; }
   .signup input::placeholder{ color: var(--chalk-dim); }
-  .disclaimer{
-    font-size: 0.78rem; color: var(--chalk-dim); opacity: 0.7;
-    max-width: 480px; margin: 22px auto 0;
-  }
-
-  /* ---------- FOOTER ---------- */
-  footer{ padding: 56px 0 40px; }
-  .footer-grid{
-    display:flex; justify-content:space-between; flex-wrap:wrap; gap: 40px;
-    padding-bottom: 36px; border-bottom: 1px solid var(--line);
-    margin-bottom: 24px;
-  }
-  .footer-cols{ display:flex; gap: 64px; flex-wrap:wrap; }
-  .footer-col h5{
-    font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em;
-    text-transform: uppercase; color: var(--chalk-dim); margin-bottom: 14px;
-  }
-  .footer-col a{ display:block; font-size: 0.9rem; color: var(--chalk-dim); margin-bottom: 10px; transition: color 0.15s; }
-  .footer-col a:hover{ color: var(--chalk); }
-  .footer-bottom{ display:flex; justify-content:space-between; flex-wrap:wrap; gap: 12px; font-size: 0.8rem; color: var(--chalk-dim); }
+  .disclaimer{ font-size: 0.78rem; color: var(--chalk-dim); opacity: 0.7; max-width: 480px; margin: 22px auto 0; }
 </style>
 </head>
 <body>
@@ -390,14 +128,14 @@
 
 <section class="hero">
   <svg class="contour-bg" viewBox="0 0 1180 480" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M-20,440 C 200,420 300,380 460,390 C 620,400 700,340 900,330 C 1050,323 1120,300 1200,290" stroke="#4A6B7A" stroke-width="1" fill="none" opacity="0.5"/>
-    <path d="M-20,400 C 220,385 320,330 480,335 C 640,340 720,280 920,265 C 1060,255 1130,230 1200,215" stroke="#4A6B7A" stroke-width="1" fill="none" opacity="0.4"/>
-    <path d="M-20,355 C 240,345 340,270 500,270 C 660,270 740,215 940,190 C 1070,175 1140,150 1200,135" stroke="#C89B4A" stroke-width="1" fill="none" opacity="0.45"/>
-    <path d="M-20,300 C 260,295 360,205 520,195 C 680,185 760,140 950,105 C 1075,82 1140,60 1200,45" stroke="#C89B4A" stroke-width="1" fill="none" opacity="0.3"/>
-    <path d="M-20,240 C 280,235 380,140 540,115 C 700,90 780,60 960,20" stroke="#7C97A3" stroke-width="1" fill="none" opacity="0.25"/>
+    <path d="M-20,440 C 200,420 300,380 460,390 C 620,400 700,340 900,330 C 1050,323 1120,300 1200,290" stroke="#4fb3d9" stroke-width="1" fill="none" opacity="0.35"/>
+    <path d="M-20,400 C 220,385 320,330 480,335 C 640,340 720,280 920,265 C 1060,255 1130,230 1200,215" stroke="#7fc7ae" stroke-width="1" fill="none" opacity="0.32"/>
+    <path d="M-20,355 C 240,345 340,270 500,270 C 660,270 740,215 940,190 C 1070,175 1140,150 1200,135" stroke="#d99a5b" stroke-width="1" fill="none" opacity="0.4"/>
+    <path d="M-20,300 C 260,295 360,205 520,195 C 680,185 760,140 950,105 C 1075,82 1140,60 1200,45" stroke="#d99a5b" stroke-width="1" fill="none" opacity="0.35"/>
+    <path d="M-20,240 C 280,235 380,140 540,115 C 700,90 780,60 960,20" stroke="#f0c75e" stroke-width="1" fill="none" opacity="0.3"/>
   </svg>
   <div class="wrap hero-inner">
-    <div class="eyebrow">A financial site for people who are tired of being told to skip the latte</div>
+    <div class="eyebrow" style="margin-bottom:22px;">A financial site for people who are tired of being told to skip the latte</div>
     <h1>Get money you can<br>actually <em>stand on.</em></h1>
     <p class="hero-sub">You didn't get $40k in student debt or a rent-eats-half-your-check budget by being reckless. Vertical Advice is a route out — real math, real steps, zero shame. Pick your starting point and we'll map the climb from there.</p>
     <div class="hero-actions">
@@ -420,30 +158,30 @@
       <p class="section-desc">No generic budget template is going to fit "I have debt and no savings" the same way it fits "I have savings but no plan." Tell us your terrain, we'll route you.</p>
     </div>
     <div class="start-grid">
-      <div class="start-card">
-        <div class="elev">ELEV. −35,876 FT · MARIANA TRENCH</div>
+      <a class="start-card tier-trench" href="stage-base-camp.html">
+        <div class="elev"><svg width="24" height="14" viewBox="0 0 24 14" fill="none"><path d="M1 3L7 9L12 6L23 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>ELEV. −35,876 FT · MARIANA TRENCH</div>
         <h3>Underwater on debt</h3>
         <p>Credit cards, medical bills, or loans that feel bigger than your income. We start with triage, not a lecture.</p>
         <div class="go">Start the climb →</div>
-      </div>
-      <div class="start-card">
-        <div class="elev">ELEV. 0 FT · SEA LEVEL</div>
+      </a>
+      <a class="start-card tier-sea" href="stage-emergency-fund.html">
+        <div class="elev"><svg width="24" height="14" viewBox="0 0 24 14" fill="none"><path d="M1 9L7 5L12 8L23 2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>ELEV. 0 FT · SEA LEVEL</div>
         <h3>Living paycheck to paycheck</h3>
         <p>No debt crisis, but also no buffer. One car repair from a bad month. We build your first $1,000 wall.</p>
         <div class="go">Start the climb →</div>
-      </div>
-      <div class="start-card">
-        <div class="elev">ELEV. 5,280 FT · MILE HIGH CITY</div>
+      </a>
+      <a class="start-card tier-ridge" href="stage-free-money.html">
+        <div class="elev"><svg width="24" height="14" viewBox="0 0 24 14" fill="none"><path d="M1 10L7 7L12 5L23 1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>ELEV. 5,280 FT · MILE HIGH CITY</div>
         <h3>Stable, but stuck</h3>
         <p>Bills are covered, but nothing's growing. You want to know what actually moves the needle next.</p>
         <div class="go">Start the climb →</div>
-      </div>
-      <div class="start-card">
-        <div class="elev">ELEV. 29,032 FT · MOUNT EVEREST</div>
+      </a>
+      <a class="start-card tier-summit" href="stage-summit.html">
+        <div class="elev"><svg width="24" height="14" viewBox="0 0 24 14" fill="none"><path d="M1 12L7 6L12 8L23 1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>ELEV. 29,032 FT · MOUNT EVEREST</div>
         <h3>Ready to build wealth</h3>
         <p>Emergency fund's solid. Time to talk investing, house-vs-rent math, and long-game moves.</p>
         <div class="go">Start the climb →</div>
-      </div>
+      </a>
     </div>
   </div>
 </section>
@@ -496,42 +234,42 @@
     </div>
     <div class="path">
       <div class="path-line"></div>
-      <div class="stage">
+      <a class="stage tier-trench" href="stage-base-camp.html">
         <div class="stage-dot"></div>
         <div class="stage-tag">Base Camp</div>
         <h3>Stop the bleeding</h3>
         <p>Triage your debt, know your real numbers, build a $1,000 buffer so a flat tire doesn't become a crisis.</p>
-      </div>
-      <div class="stage">
+      </a>
+      <a class="stage tier-trench" href="stage-debt-plan.html">
         <div class="stage-dot"></div>
         <div class="stage-tag">Switchback One</div>
         <h3>Pay off debt with a real plan</h3>
         <p>Avalanche or snowball, chosen by math or by what actually keeps you motivated — both are valid.</p>
-      </div>
-      <div class="stage">
+      </a>
+      <a class="stage tier-sea" href="stage-emergency-fund.html">
         <div class="stage-dot"></div>
         <div class="stage-tag">Switchback Two</div>
         <h3>Build a fund that covers 3 months</h3>
         <p>Enough that a layoff or bad month doesn't send you back to Base Camp.</p>
-      </div>
-      <div class="stage">
+      </a>
+      <a class="stage tier-ridge" href="stage-free-money.html">
         <div class="stage-dot"></div>
         <div class="stage-tag">Ridge Line</div>
         <h3>Get the free money on the table</h3>
         <p>Employer match, HSA, the accounts that are basically a raise you're not taking yet.</p>
-      </div>
-      <div class="stage">
+      </a>
+      <a class="stage tier-ridge" href="stage-invest.html">
         <div class="stage-dot"></div>
         <div class="stage-tag">High Camp</div>
         <h3>Invest without needing to babysit it</h3>
         <p>A boring, automatic, diversified setup — because your time is worth more than picking stocks.</p>
-      </div>
-      <div class="stage">
+      </a>
+      <a class="stage tier-summit" href="stage-summit.html">
         <div class="stage-dot"></div>
         <div class="stage-tag">Summit</div>
         <h3>Build wealth on your terms</h3>
         <p>House, business, early retirement, generational wealth — whatever "getting ahead" means to you specifically.</p>
-      </div>
+      </a>
     </div>
   </div>
 </section>
@@ -564,13 +302,20 @@
   </div>
 </section>
 
-<section class="cta-band">
+<section class="cta-band" id="newsletter">
   <div class="wrap">
     <div class="section-label" style="text-align:center;">One climb a week</div>
     <h2>Get one useful thing in your inbox, weekly</h2>
     <p class="section-desc">A tool, a real number, or a five-minute fix. No fear-based subject lines, no "grow rich" nonsense.</p>
-    <form class="signup" onsubmit="return false;">
-      <input type="email" placeholder="you@email.com" required>
+    <form
+      class="signup"
+      action="https://buttondown.com/api/emails/embed-subscribe/thenapleswill"
+      method="post"
+      target="popupwindow"
+      onsubmit="window.open('https://buttondown.com/thenapleswill', 'popupwindow')"
+    >
+      <input type="email" name="email" placeholder="you@email.com" required>
+      <input type="hidden" name="embed" value="1">
       <button class="btn-primary" type="submit">Get the Weekly Climb</button>
     </form>
     <p class="disclaimer">Vertical Advice provides general financial education, not personalized financial, tax, or legal advice. For decisions specific to your situation, talk to a licensed professional.</p>
@@ -587,30 +332,30 @@
       <div class="footer-cols">
         <div class="footer-col">
           <h5>Start Here</h5>
-          <a href="#">Underwater on debt</a>
-          <a href="#">Paycheck to paycheck</a>
-          <a href="#">Stable but stuck</a>
-          <a href="#">Ready to invest</a>
+          <a href="stage-base-camp.html">Underwater on debt</a>
+          <a href="stage-emergency-fund.html">Paycheck to paycheck</a>
+          <a href="stage-free-money.html">Stable but stuck</a>
+          <a href="stage-summit.html">Ready to invest</a>
         </div>
         <div class="footer-col">
           <h5>Tools</h5>
-          <a href="#">Debt Payoff Comparer</a>
-          <a href="#">Take-Home Calculator</a>
-          <a href="#">Rent vs. Buy</a>
-          <a href="#">Subscription Audit</a>
+          <a href="tools-debt-payoff.html">Debt Payoff Comparer</a>
+          <a href="tools-take-home.html">Take-Home Calculator</a>
+          <a href="tools-rent-vs-buy.html">Rent vs. Buy</a>
+          <a href="tools-subscription-audit.html">Subscription Audit</a>
         </div>
         <div class="footer-col">
           <h5>Site</h5>
-          <a href="#">Guides</a>
-          <a href="#">Why This Site</a>
-          <a href="#">Newsletter</a>
+          <a href="#path">Guides</a>
+          <a href="#about">Why This Site</a>
+          <a href="#newsletter">Newsletter</a>
           <a href="#">Contact</a>
         </div>
       </div>
     </div>
     <div class="footer-bottom">
       <span>© 2026 Vertical Advice. Educational content only, not licensed financial advice.</span>
-      <span>Privacy · Terms</span>
+      <span class="footer-links"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></span>
     </div>
   </div>
 </footer>
