@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Real Take-Home Calculator — Vertical Advice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14181D; --ink-2:#1D2329; --ink-3:#252C33;
+    --chalk:#F3F1EA; --chalk-dim:#B9BEC4;
+    --brass:#C89B4A; --brass-bright:#E0B565;
+    --slate:#4A6B7A; --slate-light:#7C97A3;
+    --line: rgba(243,241,234,0.12);
+    --danger:#C77B6B; --success:#7C9A76;
+    --font-display:'Fraunces', serif; --font-body:'Inter', -apple-system, sans-serif; --font-mono:'IBM Plex Mono', monospace;
+    --radius:3px; --max-w:1080px;
+  }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  body{ background: var(--ink); color: var(--chalk); font-family: var(--font-body); line-height:1.5; -webkit-font-smoothing:antialiased; }
+  a{ color: inherit; text-decoration:none; }
+  .wrap{ max-width: var(--max-w); margin:0 auto; padding:0 32px; }
+  @media (max-width:640px){ .wrap{ padding: 0 20px; } }
+  :focus-visible{ outline: 2px solid var(--brass-bright); outline-offset:2px; }
+
+  header{ position:sticky; top:0; z-index:50; background: rgba(20,24,29,0.9); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  nav{ display:flex; align-items:center; justify-content:space-between; padding: 18px 32px; max-width: var(--max-w); margin:0 auto; }
+  .logo{ font-family: var(--font-display); font-weight:600; font-size:1.05rem; display:flex; align-items:center; gap:8px; }
+  .logo .mark{ color: var(--brass); font-size:1.2rem; }
+  .breadcrumb{ font-family: var(--font-mono); font-size:0.8rem; color: var(--chalk-dim); }
+  .breadcrumb a:hover{ color: var(--brass-bright); }
+
+  .tool-hero{ padding: 56px 0 40px; border-bottom: 1px solid var(--line); }
+  .eyebrow{ font-family: var(--font-mono); font-size:0.75rem; letter-spacing:0.1em; text-transform:uppercase; color: var(--brass-bright); margin-bottom:14px; }
+  h1{ font-family: var(--font-display); font-weight:600; font-size: clamp(1.9rem, 4vw, 2.6rem); margin-bottom:14px; letter-spacing:-0.01em; }
+  .tool-hero p{ color: var(--chalk-dim); max-width:620px; font-size:1.02rem; }
+
+  .layout{ padding: 48px 0 100px; display:grid; grid-template-columns: 0.95fr 1.05fr; gap: 48px; align-items:start; }
+  @media (max-width:900px){ .layout{ grid-template-columns: 1fr; } }
+
+  .panel{ background: var(--ink-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
+  .panel-title{ font-family: var(--font-mono); font-size:0.75rem; letter-spacing:0.08em; text-transform:uppercase; color: var(--slate-light); margin-bottom:20px; }
+
+  .field{ margin-bottom: 20px; }
+  .field label{ display:block; font-size: 0.9rem; margin-bottom: 8px; }
+  .field .sub{ font-size:0.78rem; color: var(--chalk-dim); margin-top: 5px; }
+  .money-input{ display:flex; align-items:center; background: var(--ink-3); border: 1px solid var(--line); border-radius: var(--radius); padding: 0 12px; }
+  .money-input span{ font-family: var(--font-mono); color: var(--chalk-dim); }
+  .money-input input{ flex:1; background:none; border:none; color: var(--chalk); font-family: var(--font-mono); font-size:1.05rem; padding: 13px 8px; width:100%; }
+
+  .seg{ display:flex; border: 1px solid var(--line); border-radius: var(--radius); overflow:hidden; }
+  .seg button{ flex:1; background: var(--ink-3); border:none; color: var(--chalk-dim); padding: 12px; font-family: var(--font-body); font-size:0.9rem; cursor:pointer; transition: background 0.15s, color 0.15s; }
+  .seg button.active{ background: var(--brass); color: var(--ink); font-weight:600; }
+  .seg button:not(.active):hover{ background: var(--ink); color: var(--chalk); }
+
+  .expense-row{ display:flex; gap:10px; align-items:center; margin-bottom: 10px; }
+  .expense-row input[type=text]{ flex:1.4; background: var(--ink-3); border:1px solid var(--line); color: var(--chalk); padding: 10px 12px; border-radius: var(--radius); font-size:0.88rem; }
+  .expense-row .money-input{ flex:1; }
+  .expense-row .rm{ background:none; border:none; color: var(--chalk-dim); cursor:pointer; font-size:1.1rem; }
+  .expense-row .rm:hover{ color: var(--danger); }
+  .add-row{ display:flex; align-items:center; gap:8px; margin-top:6px; background:none; border: 1px dashed var(--line); color: var(--chalk-dim); padding: 9px 14px; border-radius: var(--radius); cursor:pointer; font-size:0.86rem; width:100%; justify-content:center; }
+  .add-row:hover{ border-color: var(--brass); color: var(--brass-bright); }
+
+  .calc-btn{ width:100%; margin-top: 8px; background: var(--brass); color: var(--ink); font-weight:600; font-size:0.95rem; padding: 15px; border:none; border-radius: var(--radius); cursor:pointer; }
+  .calc-btn:hover{ background: var(--brass-bright); }
+
+  .headline-card{ background: var(--ink-2); border: 1px solid var(--brass); border-radius: var(--radius); padding: 28px; text-align:center; margin-bottom: 20px; }
+  .headline-card .big{ font-family: var(--font-mono); font-size: 2.2rem; color: var(--brass-bright); }
+  .headline-card .lbl{ font-size:0.9rem; color: var(--chalk-dim); margin-top:6px; }
+
+  .breakdown{ background: var(--ink-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; margin-bottom: 20px; }
+  .bd-row{ display:flex; justify-content:space-between; padding: 10px 0; border-bottom: 1px dashed var(--line); font-size:0.92rem; }
+  .bd-row:last-child{ border-bottom:none; }
+  .bd-row.total{ border-top: 1px solid var(--line); border-bottom:none; padding-top: 14px; margin-top:4px; font-weight:600; }
+  .bd-row .k{ color: var(--chalk-dim); }
+  .bd-row.total .k{ color: var(--chalk); }
+  .bd-row .v{ font-family: var(--font-mono); }
+  .bd-row .v.neg{ color: var(--danger); }
+
+  .setaside-bar{ display:flex; height: 14px; border-radius: 7px; overflow:hidden; margin: 18px 0 8px; }
+  .setaside-bar .keep{ background: var(--success); }
+  .setaside-bar .tax{ background: var(--danger); }
+  .setaside-legend{ display:flex; justify-content:space-between; font-size:0.78rem; color: var(--chalk-dim); }
+  .setaside-legend span.dot{ display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:6px; }
+
+  .note{ font-size:0.8rem; color: var(--chalk-dim); opacity:0.75; line-height:1.6; }
+
+  footer{ border-top: 1px solid var(--line); padding: 32px 0; text-align:center; font-size:0.8rem; color: var(--chalk-dim); }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="logo"><span class="mark">△</span> VERTICAL ADVICE</div>
+    <div class="breadcrumb"><a href="index.html">Home</a> &nbsp;/&nbsp; Tools &nbsp;/&nbsp; Real Take-Home Calculator</div>
+  </nav>
+</header>
+
+<section class="tool-hero">
+  <div class="wrap">
+    <div class="eyebrow">Tool · Real Take-Home Calculator</div>
+    <h1>What gig income actually nets you, after the tax bill you owe later.</h1>
+    <p>A $30/hr gig gig isn't a $30/hr job — there's no employer covering half your payroll taxes, and nothing's withheld automatically. This shows what to actually set aside so tax season doesn't wreck you.</p>
+  </div>
+</section>
+
+<div class="wrap">
+<div class="layout">
+
+  <div class="panel">
+    <div class="panel-title">Your income</div>
+
+    <div class="field">
+      <label for="grossIncome">Gross monthly income from gig / freelance work</label>
+      <div class="money-input"><span>$</span><input type="number" id="grossIncome" value="5000" min="0" step="100"></div>
+      <div class="sub">Before any taxes or business expenses come out</div>
+    </div>
+
+    <div class="field">
+      <label>Filing status</label>
+      <div class="seg">
+        <button class="active" data-status="single">Single</button>
+        <button data-status="married">Married filing jointly</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Deductible business expenses (monthly)</label>
+      <div id="expenseRows"></div>
+      <button class="add-row" id="addExpense">+ Add expense</button>
+      <div class="sub">Mileage, software, home office, equipment — anything that's genuinely for the work</div>
+    </div>
+
+    <button class="calc-btn" id="calcBtn">Calculate My Real Take-Home</button>
+    <p class="note" style="margin-top:16px;">This is a simplified federal estimate (self-employment tax + federal income tax using recent brackets and the standard deduction). It doesn't include state income tax, tax credits, or quarterly-payment penalties — those vary a lot by where you live. Treat this as a starting number, not a filing number.</p>
+  </div>
+
+  <div>
+    <div class="headline-card">
+      <div class="big" id="setAsidePct">—</div>
+      <div class="lbl">of your gross income to set aside for taxes</div>
+    </div>
+
+    <div class="setaside-bar" id="setasideBar">
+      <div class="keep" id="keepBar" style="width:75%"></div>
+      <div class="tax" id="taxBar" style="width:25%"></div>
+    </div>
+    <div class="setaside-legend">
+      <span><span class="dot" style="background:var(--success);"></span>Yours to keep</span>
+      <span><span class="dot" style="background:var(--danger);"></span>Set aside for taxes</span>
+    </div>
+
+    <div class="breakdown" style="margin-top:24px;">
+      <div class="bd-row"><span class="k">Gross monthly income</span><span class="v" id="bdGross">—</span></div>
+      <div class="bd-row"><span class="k">Business expenses deducted</span><span class="v" id="bdExpenses">—</span></div>
+      <div class="bd-row"><span class="k">Self-employment tax (15.3%)</span><span class="v neg" id="bdSE">—</span></div>
+      <div class="bd-row"><span class="k">Estimated federal income tax</span><span class="v neg" id="bdFed">—</span></div>
+      <div class="bd-row total"><span class="k">Real monthly take-home</span><span class="v" id="bdTakeHome">—</span></div>
+    </div>
+
+    <div class="breakdown">
+      <div class="panel-title" style="margin-bottom:14px;">What to actually do with this</div>
+      <div class="bd-row"><span class="k">Move this to savings every payout</span><span class="v" id="perPayout">—</span></div>
+      <div class="bd-row"><span class="k">Quarterly estimated tax payment (approx.)</span><span class="v" id="quarterly">—</span></div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<footer>
+  <div class="wrap">Vertical Advice — general financial education, not personalized advice. <a href="index.html" style="color:var(--brass-bright);">Back to home</a></div>
+</footer>
+
+<script>
+let filingStatus = 'single';
+let expenses = [
+  { name: 'Mileage / gas', amount: 150 },
+  { name: 'Phone & software', amount: 60 },
+];
+
+function renderExpenses(){
+  const box = document.getElementById('expenseRows');
+  box.innerHTML = '';
+  expenses.forEach((e, i) => {
+    const row = document.createElement('div');
+    row.className = 'expense-row';
+    row.innerHTML = `
+      <input type="text" value="${e.name}" data-i="${i}" data-f="name">
+      <div class="money-input"><span>$</span><input type="number" value="${e.amount}" min="0" step="10" data-i="${i}" data-f="amount"></div>
+      <button class="rm" data-i="${i}">✕</button>
+    `;
+    box.appendChild(row);
+  });
+  box.querySelectorAll('input').forEach(inp => {
+    inp.addEventListener('change', e => {
+      const i = +e.target.dataset.i, f = e.target.dataset.f;
+      expenses[i][f] = (f === 'name') ? e.target.value : parseFloat(e.target.value) || 0;
+    });
+  });
+  box.querySelectorAll('.rm').forEach(btn => {
+    btn.addEventListener('click', e => { expenses.splice(+e.target.dataset.i,1); renderExpenses(); });
+  });
+}
+document.getElementById('addExpense').addEventListener('click', () => {
+  expenses.push({ name: 'New expense', amount: 0 });
+  renderExpenses();
+});
+
+document.querySelectorAll('.seg button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.seg button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    filingStatus = btn.dataset.status;
+  });
+});
+
+function calcTax(taxableAnnualBase, filingStatus){
+  const seTaxable = taxableAnnualBase * 0.9235;
+  const seTax = seTaxable * 0.153;
+  const seTaxDeduction = seTax / 2;
+  const stdDeduction = filingStatus === 'single' ? 14600 : 29200;
+  const taxableIncome = Math.max(0, taxableAnnualBase - stdDeduction - seTaxDeduction);
+
+  const bracketsSingle = [[0,11600,.10],[11600,47150,.12],[47150,100525,.22],[100525,191950,.24],[191950,243725,.32],[243725,609350,.35],[609350,Infinity,.37]];
+  const bracketsMarried = [[0,23200,.10],[23200,94300,.12],[94300,201050,.22],[201050,383900,.24],[383900,487450,.32],[487450,731200,.35],[731200,Infinity,.37]];
+  const brackets = filingStatus === 'single' ? bracketsSingle : bracketsMarried;
+
+  let fedTax = 0;
+  for (const [lo,hi,rate] of brackets){
+    if (taxableIncome > lo) fedTax += (Math.min(taxableIncome,hi)-lo) * rate;
+  }
+  return { seTax, fedTax };
+}
+
+function fmtMoney(n){ return '$' + Math.round(n).toLocaleString(); }
+
+document.getElementById('calcBtn').addEventListener('click', () => {
+  const grossMonthly = parseFloat(document.getElementById('grossIncome').value) || 0;
+  const expenseMonthly = expenses.reduce((s,e)=>s+e.amount,0);
+  const netMonthly = Math.max(0, grossMonthly - expenseMonthly);
+  const netAnnual = netMonthly * 12;
+
+  const { seTax, fedTax } = calcTax(netAnnual, filingStatus);
+  const totalTaxAnnual = seTax + fedTax;
+  const totalTaxMonthly = totalTaxAnnual / 12;
+  const takeHomeMonthly = netMonthly - totalTaxMonthly;
+  const setAsidePct = grossMonthly > 0 ? (totalTaxMonthly / grossMonthly) : 0;
+
+  document.getElementById('setAsidePct').textContent = Math.round(setAsidePct*100) + '%';
+  document.getElementById('bdGross').textContent = fmtMoney(grossMonthly);
+  document.getElementById('bdExpenses').textContent = '−' + fmtMoney(expenseMonthly);
+  document.getElementById('bdSE').textContent = '−' + fmtMoney(seTax/12);
+  document.getElementById('bdFed').textContent = '−' + fmtMoney(fedTax/12);
+  document.getElementById('bdTakeHome').textContent = fmtMoney(takeHomeMonthly);
+
+  const keepPct = Math.max(0, Math.min(100, 100 - setAsidePct*100));
+  document.getElementById('keepBar').style.width = keepPct + '%';
+  document.getElementById('taxBar').style.width = (100-keepPct) + '%';
+
+  document.getElementById('perPayout').textContent = fmtMoney(totalTaxMonthly) + ' / month';
+  document.getElementById('quarterly').textContent = fmtMoney(totalTaxAnnual/4) + ' / quarter';
+});
+
+renderExpenses();
+document.getElementById('calcBtn').click();
+</script>
+
+</body>
+</html>
