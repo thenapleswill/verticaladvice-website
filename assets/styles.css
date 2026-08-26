@@ -276,6 +276,35 @@ footer .footer-links a:hover{ color: var(--brass-bright); }
 .coming-soon h3{ font-size:1.3rem; margin-bottom:10px; }
 .coming-soon p{ color: var(--chalk-dim); font-size:0.98rem; max-width: 640px; }
 
+/* ---------- STAGE CONTENT (first moves / tools / what's next) ---------- */
+.stage-section{ margin: 48px 0; }
+.stage-section h2{ font-size: 1.3rem; margin-bottom: 20px; }
+
+.moves-list{ list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:16px; max-width: 680px; }
+.moves-list li{ position:relative; padding-left:30px; font-size:0.99rem; color: var(--chalk); line-height:1.6; }
+.moves-list li::before{
+  content:''; position:absolute; left:0; top:7px; width:10px; height:10px; border-radius:50%;
+  border: 1.5px solid var(--tier-accent, var(--brass)); background: var(--ink);
+}
+
+.stage-tools{ display:flex; flex-wrap:wrap; gap:12px; }
+.stage-tools a{
+  display:inline-flex; align-items:center; gap:8px;
+  border: 1px solid var(--line); border-radius: var(--radius); padding: 11px 18px;
+  font-size:0.9rem; color: var(--chalk); background: var(--ink-2);
+  transition: border-color 0.15s, color 0.15s, transform 0.15s;
+}
+.stage-tools a:hover{ border-color: var(--tier-accent, var(--brass)); color: var(--tier-accent, var(--brass-bright)); transform: translateY(-2px); }
+.stage-tools a::after{ content:'→'; font-family: var(--font-mono); opacity:0.6; }
+
+.whats-next{
+  background: var(--ink-2); border: 1px solid var(--line); border-left: 3px solid var(--tier-accent, var(--brass));
+  border-radius: var(--radius-lg); padding: 26px 28px; margin-top: 48px;
+}
+.whats-next .tag{ font-family: var(--font-mono); font-size:0.72rem; text-transform:uppercase; letter-spacing:0.08em; color: var(--tier-accent, var(--brass-bright)); margin-bottom:8px; }
+.whats-next p{ color: var(--chalk-dim); font-size:0.98rem; max-width: 640px; }
+.whats-next a{ color: var(--tier-accent, var(--brass-bright)); }
+
 .stage-nav{ display:flex; justify-content:space-between; gap:16px; padding: 32px 0 0; flex-wrap:wrap; }
 .stage-nav a{ font-family: var(--font-mono); font-size:0.85rem; color: var(--chalk-dim); transition: color 0.15s; }
 .stage-nav a:hover{ color: var(--brass-bright); }
