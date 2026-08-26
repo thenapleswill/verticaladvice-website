@@ -139,6 +139,25 @@ function fmtMoney(n){ return '$' + Math.round(n).toLocaleString(); }
 
 function val(id){ return parseFloat(document.getElementById(id).value) || 0; }
 
+const STORAGE_KEY = 'va_rent_vs_buy_v1';
+const FIELD_IDS = ['homePrice','downPct','rate','termYears','propTaxPct','insMaintPct','closingCostPct','sellingCostPct','appreciationPct','rent','rentIncreasePct','investReturnPct','stayYears'];
+
+function saveState(){
+  const state = {};
+  FIELD_IDS.forEach(id => { state[id] = document.getElementById(id).value; });
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){}
+}
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    const state = JSON.parse(raw);
+    FIELD_IDS.forEach(id => { if (state[id] !== undefined) document.getElementById(id).value = state[id]; });
+  }catch(e){}
+}
+loadState();
+document.querySelector('.layout').addEventListener('input', saveState);
+
 document.getElementById('calcBtn').addEventListener('click', () => {
   const homePrice = val('homePrice');
   const downPct = val('downPct');

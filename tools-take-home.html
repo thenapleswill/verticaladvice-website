@@ -133,11 +133,34 @@
 </footer>
 
 <script>
+const STORAGE_KEY = 'va_take_home_v1';
+
+function saveState(){
+  const grossIncome = document.getElementById('grossIncome').value;
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify({ grossIncome, filingStatus, expenses })); }catch(e){}
+}
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : null;
+  }catch(e){ return null; }
+}
+
 let filingStatus = 'single';
 let expenses = [
   { name: 'Mileage / gas', amount: 150 },
   { name: 'Phone & software', amount: 60 },
 ];
+
+const saved = loadState();
+if (saved) {
+  if (saved.grossIncome !== undefined) document.getElementById('grossIncome').value = saved.grossIncome;
+  if (saved.filingStatus) {
+    filingStatus = saved.filingStatus;
+    document.querySelectorAll('.seg button').forEach(b => b.classList.toggle('active', b.dataset.status === filingStatus));
+  }
+  if (Array.isArray(saved.expenses)) expenses = saved.expenses;
+}
 
 function renderExpenses(){
   const box = document.getElementById('expenseRows');
@@ -156,22 +179,27 @@ function renderExpenses(){
     inp.addEventListener('change', e => {
       const i = +e.target.dataset.i, f = e.target.dataset.f;
       expenses[i][f] = (f === 'name') ? e.target.value : parseFloat(e.target.value) || 0;
+      saveState();
     });
   });
   box.querySelectorAll('.rm').forEach(btn => {
-    btn.addEventListener('click', e => { expenses.splice(+e.target.dataset.i,1); renderExpenses(); });
+    btn.addEventListener('click', e => { expenses.splice(+e.target.dataset.i,1); renderExpenses(); saveState(); });
   });
 }
 document.getElementById('addExpense').addEventListener('click', () => {
   expenses.push({ name: 'New expense', amount: 0 });
   renderExpenses();
+  saveState();
 });
+
+document.getElementById('grossIncome').addEventListener('input', saveState);
 
 document.querySelectorAll('.seg button').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.seg button').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     filingStatus = btn.dataset.status;
+    saveState();
   });
 });
 

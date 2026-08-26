@@ -90,12 +90,27 @@
 </footer>
 
 <script>
+const STORAGE_KEY = 'va_subscription_audit_v1';
+
+function saveState(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(subs)); }catch(e){}
+}
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : null;
+  }catch(e){ return null; }
+}
+
 let subs = [
   { name: 'Streaming service', cost: 15.99, billing: 'monthly', usage: 'active' },
   { name: 'Gym membership', cost: 44.00, billing: 'monthly', usage: 'review' },
   { name: 'Cloud storage', cost: 9.99, billing: 'monthly', usage: 'active' },
   { name: 'Meal kit box', cost: 89.00, billing: 'monthly', usage: 'cut' },
 ];
+
+const savedSubs = loadState();
+if (Array.isArray(savedSubs)) subs = savedSubs;
 
 const usageLabels = {
   active: 'Use it weekly',
@@ -137,10 +152,11 @@ function render(){
       const i = +e.target.dataset.i, f = e.target.dataset.f;
       subs[i][f] = (f === 'name' || f === 'billing' || f === 'usage') ? e.target.value : parseFloat(e.target.value) || 0;
       compute();
+      saveState();
     });
   });
   body.querySelectorAll('.rm').forEach(btn => {
-    btn.addEventListener('click', e => { subs.splice(+e.target.dataset.i,1); render(); compute(); });
+    btn.addEventListener('click', e => { subs.splice(+e.target.dataset.i,1); render(); compute(); saveState(); });
   });
 }
 
@@ -177,6 +193,7 @@ document.getElementById('addSub').addEventListener('click', () => {
   subs.push({ name: 'New subscription', cost: 9.99, billing: 'monthly', usage: 'review' });
   render();
   compute();
+  saveState();
 });
 
 render();
