@@ -84,7 +84,13 @@ img,svg{ display:block; max-width:100%; }
 .wrap{ max-width: var(--max-w, 1180px); margin: 0 auto; padding: 0 32px; }
 @media (max-width: 640px){ .wrap{ padding: 0 20px; } }
 
-:focus-visible{ outline: 2px solid var(--brass-bright); outline-offset: 3px; }
+/* box-shadow (not outline) so the focus ring always follows each element's
+   own border-radius exactly, instead of drawing a squarer ring that doesn't
+   nest cleanly against a rounded element's own border underneath it */
+:focus-visible{
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ink), 0 0 0 4px var(--brass-bright);
+}
 @media (prefers-reduced-motion: reduce){
   *{ animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
