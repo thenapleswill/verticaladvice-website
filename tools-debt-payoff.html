@@ -133,11 +133,30 @@
 </footer>
 
 <script>
+const STORAGE_KEY = 'va_debt_payoff_v1';
+
+function saveState(){
+  const extraPayment = document.getElementById('extraPayment').value;
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify({ debts, extraPayment })); }catch(e){}
+}
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : null;
+  }catch(e){ return null; }
+}
+
 let debts = [
   { name: 'Credit Card A', balance: 6500, apr: 24.99, minPayment: 150 },
   { name: 'Credit Card B', balance: 3200, apr: 19.99, minPayment: 90 },
   { name: 'Car Loan', balance: 8500, apr: 7.5, minPayment: 280 },
 ];
+
+const saved = loadState();
+if (saved) {
+  if (Array.isArray(saved.debts)) debts = saved.debts;
+  if (saved.extraPayment !== undefined) document.getElementById('extraPayment').value = saved.extraPayment;
+}
 
 function renderDebts(){
   const body = document.getElementById('debtBody');
@@ -157,12 +176,14 @@ function renderDebts(){
     inp.addEventListener('change', e => {
       const i = +e.target.dataset.i, f = e.target.dataset.f;
       debts[i][f] = (f === 'name') ? e.target.value : parseFloat(e.target.value) || 0;
+      saveState();
     });
   });
   body.querySelectorAll('.rm').forEach(btn => {
     btn.addEventListener('click', e => {
       debts.splice(+e.target.dataset.i, 1);
       renderDebts();
+      saveState();
     });
   });
 }
@@ -170,7 +191,10 @@ function renderDebts(){
 document.getElementById('addDebt').addEventListener('click', () => {
   debts.push({ name: 'New debt', balance: 1000, apr: 15, minPayment: 30 });
   renderDebts();
+  saveState();
 });
+
+document.getElementById('extraPayment').addEventListener('input', saveState);
 
 function simulate(list, extraPayment, method){
   let d = list.map(x => ({ ...x }));
