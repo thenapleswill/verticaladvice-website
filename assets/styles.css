@@ -92,9 +92,17 @@ img,svg{ display:block; max-width:100%; }
 h1,h2,h3,h4{ font-family: var(--font-display); font-weight:600; letter-spacing:-0.01em; }
 
 /* Remove the up/down spinner arrows from every number input, site-wide */
+input[type=number]{
+  -webkit-appearance: textfield;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
 input[type=number]::-webkit-outer-spin-button,
-input[type=number]::-webkit-inner-spin-button{ -webkit-appearance: none; margin: 0; }
-input[type=number]{ -moz-appearance: textfield; appearance: textfield; }
+input[type=number]::-webkit-inner-spin-button{
+  -webkit-appearance: none;
+  appearance: none;
+  margin: 0;
+}
 
 /* ---------- NAV (shared header markup across every page) ---------- */
 header{
